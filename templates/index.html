@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Sensor Dashboard</title>
+</head>
+<body>
+
+<h1>Dashboard Sensore – Temperatura</h1>
+
+<h3>Dati formattati</h3>
+<p id="formatted">---</p>
+
+<script>
+const ws = new WebSocket("ws://localhost:8888/ws");
+
+const formatted = document.getElementById("formatted");
+
+ws.onopen = () => {
+    console.log("WebSocket aperto");
+};
+
+ws.onmessage = (event) => {
+    const msg = JSON.parse(event.data);
+
+    // gestisce solo messaggi di tipo sensore
+    if (msg.type !== "sensor") return;
+
+    const data = msg.data_temp;
+
+    // filtra solo il sensore temperatura
+    if (data_temp.sensor !== "temperature") return;
+
+    const time = new Date().toLocaleTimeString();
+
+    // dati formattati
+    formatted.textContent =
+        `Temperatura: ${data_temp.value} °${data_temp.unit} (ore ${time})`;
+};
+
+
+ws.onmessage = (event) => {
+    const msg = JSON.parse(event.data);
+
+    // gestisce solo messaggi di tipo sensore
+    if (msg.type !== "sensor") return;
+
+    const data = msg.data;
+
+    // filtra solo il sensore luce
+    if (data_light.sensor !== "light") return;
+
+    const time = new Date().toLocaleTimeString();
+
+    // dati formattati
+    formatted.textContent =
+        `Luce: ${data_light.value} °${data.unit} (ore ${time})`;
+};
+
+ws.onclose = () => {
+    console.log("WebSocket chiuso");
+};
+
+ws.onmessage = (event) => {
+    const msg = JSON.parse(event.data);
+
+    // gestisce solo messaggi di tipo sensore
+    if (msg.type !== "sensor") return;
+
+    const data = msg.data;
+
+    // filtra solo il sensore luce
+    if (data_light.sensor !== "light") return;
+
+    const time = new Date().toLocaleTimeString();
+
+    // dati formattati
+    formatted.textContent =
+        `Luce: ${data_light.value} °${data.unit} (ore ${time})`;
+};
+
+ws.onclose = () => {
+    console.log("WebSocket chiuso");
+};
+</script>
+
+</body>
+</html>
